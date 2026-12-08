@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+	<a href="#" class="nav-logo">Frontend Ace<sup>®</sup></a>
+	<ul class="nav-links">
+		<li><a href="#features">Features</a></li>
+		<li><a href="#how">How it Works</a></li>
+		<li><a href="#specs">Specs</a></li>
+		<li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
+	</ul>
+	<button class="hamburger" aria-label="Menu" onclick="toggleMenu(this)">
+		<span></span><span></span><span></span>
+	</button>
+</nav>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="mobile-nav" id="mobileNav">
+	<a href="#features" onclick="closeMobileNav()">Features</a>
+	<a href="#how" onclick="closeMobileNav()">How it Works</a>
+	<a href="#specs" onclick="closeMobileNav()">Specs</a>
+	<a href="#waitlist" class="mobile-cta" onclick="closeMobileNav()">Join Waitlist</a>
+</div>
+
+<!-- ─── HERO (using required starter HTML inside <main>) ─── -->
+<main class="hero">
+	<div class="particles" id="particles"></div>
+	<div class="hero-glow"></div>
+	<div class="hero-ring"></div>
+	<div class="hero-ring-2"></div>
+
+	<div class="eyebrow">Coming Summer 2026</div>
+
+	<h1>The Thing You<br><em>Want</em></h1>
+
+	<p>That thing you want to buy? We have it. And it's almost here. Intelligent light that reads your room, your mood, your moment.</p>
+
+	<form class="signup" onsubmit="handleSubmit(event, this)">
+		<div class="signup-row">
+			<input type="email" placeholder="Enter your email address" required>
+			<button type="submit">Notify Me</button>
+		</div>
+		<p class="email-note">Sign up to get notified when we launch.</p>
+		<p class="success-msg" id="hero-success">You're on the list — we'll be in touch.</p>
+	</form>
+
+	<div class="scroll-hint">
+		<div class="scroll-line"></div>
+		<span>Scroll</span>
+	</div>
+</main>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-strip" aria-hidden="true">
+	<div class="marquee-inner">
+		<span>Intelligent Light</span><span class="accent">◆</span>
+		<span>Adaptive Scenes</span><span class="accent">◆</span>
+		<span>Voice & App Control</span><span class="accent">◆</span>
+		<span>Sleep Science</span><span class="accent">◆</span>
+		<span>Works Offline</span><span class="accent">◆</span>
+		<span>No Subscription</span><span class="accent">◆</span>
+		<span>Summer 2026</span><span class="accent">◆</span>
+		<!-- duplicate for seamless loop -->
+		<span>Intelligent Light</span><span class="accent">◆</span>
+		<span>Adaptive Scenes</span><span class="accent">◆</span>
+		<span>Voice & App Control</span><span class="accent">◆</span>
+		<span>Sleep Science</span><span class="accent">◆</span>
+		<span>Works Offline</span><span class="accent">◆</span>
+		<span>No Subscription</span><span class="accent">◆</span>
+		<span>Summer 2026</span><span class="accent">◆</span>
+	</div>
+</div>
+
+<!-- ─── DEMO STRIP ─── -->
+<section class="preview-section" id="preview" style="padding-top:80px; padding-bottom:0;">
+	<div class="container">
+		<div class="section-label reveal">01 — Atmosphere</div>
+		<h2 class="section-title reveal">Light that <em>feels</em><br>alive.</h2>
+		<div class="demo-strip">
+			<div class="demo-card reveal" style="transition-delay:.1s">
+				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Warm-Evening-Scene.png" alt="Warm-Evening-Scene">
+				<span class="scene-label">Warm · Evening</span>
+			</div>
+			<div class="demo-card reveal" style="transition-delay:.2s">
+				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Cool-Night-Scene.png" alt="Cool-Night-Scene">
+				<span class="scene-label">Cool · Night</span>
+			</div>
+			<div class="demo-card reveal" style="transition-delay:.3s">
+				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Daylight-Focus-Scene.png" alt="Daylight-Focus-Scene">
+				<span class="scene-label">Daylight · Focus</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ─── PRODUCT CARDS ─── -->
+<section class="preview-section" style="padding-top:2px;">
+	<div class="container">
+		<div class="preview-grid">
+			<div class="preview-card reveal">
+				<div class="preview-num">01</div>
+				<div class="preview-icon">
+					<svg viewBox="0 0 24 24">
+						<circle cx="12" cy="12" r="5" />
+						<path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+					</svg>
+				</div>
+				<h3>Adaptive Spectrum</h3>
+				<p>Frontend Ace tracks sunlight cycles in real time and shifts your home's color temperature automatically — from energising 6500K mornings to amber 2200K evenings.</p>
+			</div>
+			<div class="preview-card reveal" style="transition-delay:.15s">
+				<div class="preview-num">02</div>
+				<div class="preview-icon">
+					<svg viewBox="0 0 24 24">
+						<path d="M12 20h9" />
+						<path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+					</svg>
+				</div>
+				<h3>Scene Memory</h3>
+				<p>Set a scene once. Frontend Ace remembers it and reactivates it when you return home, detecting presence via your phone's location and local AI — no cloud needed.</p>
+			</div>
+			<div class="preview-card reveal" style="transition-delay:.3s">
+				<div class="preview-num">03</div>
+				<div class="preview-icon">
+					<svg viewBox="0 0 24 24">
+						<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+					</svg>
+				</div>
+				<h3>Voice & Gesture</h3>
+				<p>Speak naturally or swipe in the app. No wake words, no cloud microphones. On-device speech recognition keeps your home conversations private, always.</p>
+			</div>
+			<div class="preview-card reveal" style="transition-delay:.1s">
+				<div class="preview-num">04</div>
+				<div class="preview-icon">
+					<svg viewBox="0 0 24 24">
+						<path d="M18 8h1a4 4 0 010 8h-1" />
+						<path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
+						<path d="M6 1v3M10 1v3M14 1v3" />
+					</svg>
+				</div>
+				<h3>Sleep Science</h3>
+				<p>Integrated circadian engine built from published sleep research. Bedtime sequences that take 40 minutes to dim to blackout, tuned to your personal sleep schedule.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="features-section" id="features">
+	<div class="container">
+		<div class="section-label reveal">02 — Features</div>
+		<h2 class="section-title reveal">Everything you <em>need.</em><br>Nothing you don't.</h2>
+
+		<div class="features-list">
+			<div class="feat reveal">
+				<div class="feat-tag">Lighting</div>
+				<div class="feat-icon">✦</div>
+				<h3>16 Million Colors</h3>
+				<p>Full RGB + warm white in every bulb. Match any palette, artwork, or season.</p>
+			</div>
+			<div class="feat reveal" style="transition-delay:.08s">
+				<div class="feat-tag">Privacy</div>
+				<div class="feat-icon">◈</div>
+				<h3>100% Local</h3>
+				<p>No account required to operate lights. Everything runs on your router. Your home data never leaves.</p>
+			</div>
+			<div class="feat reveal" style="transition-delay:.16s">
+				<div class="feat-tag">AI</div>
+				<div class="feat-icon">◉</div>
+				<h3>Presence Detection</h3>
+				<p>Learns your routines in 7 days. Turns off lights in empty rooms. Welcomes you home automatically.</p>
+			</div>
+			<div class="feat reveal" style="transition-delay:.24s">
+				<div class="feat-tag">Energy</div>
+				<div class="feat-icon">⟁</div>
+				<h3>Smart Dimming</h3>
+				<p>Automatic brightness that reacts to daylight. Save up to 60% on lighting energy annually.</p>
+			</div>
+			<div class="feat reveal" style="transition-delay:.32s">
+				<div class="feat-tag">Ecosystem</div>
+				<div class="feat-icon">◎</div>
+				<h3>Open Protocol</h3>
+				<p>Works with Matter, Thread, Apple Home, Google Home, and Amazon Alexa out of the box.</p>
+			</div>
+			<div class="feat reveal" style="transition-delay:.4s">
+				<div class="feat-tag">Updates</div>
+				<div class="feat-icon">△</div>
+				<h3>Lifetime Software</h3>
+				<p>Free firmware updates forever. No subscription, no paywalled scenes. Buy once, own it fully.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ─── LOGOS ─── -->
+<div class="logos-section container" style="max-width:none; border-bottom:1px solid var(--border);">
+	<p class="logos-label">Compatible Ecosystem</p>
+	<div class="logos-row">
+		<span class="logo-item">Apple Home</span>
+		<span class="logo-item">Google Home</span>
+		<span class="logo-item">Amazon Alexa</span>
+		<span class="logo-item">Matter</span>
+		<span class="logo-item">Thread</span>
+		<span class="logo-item">HomeKit</span>
+	</div>
+</div>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-section" id="how">
+	<div class="container">
+		<div class="section-label reveal">03 — Process</div>
+		<h2 class="section-title reveal">Setup in <em>four minutes</em>,<br>smart in seven days.</h2>
+
+		<div class="timeline">
+			<div class="timeline-step reveal" style="transition-delay:.0s">
+				<div class="step-line"></div>
+				<div class="step-num">Step 01</div>
+				<h3>Screw & Connect</h3>
+				<p>Replace any standard E27 or GU10 bulb. Frontend Ace connects to your Wi-Fi automatically. No hub required.</p>
+			</div>
+			<div class="timeline-step reveal" style="transition-delay:.1s">
+				<div class="step-line"></div>
+				<div class="step-num">Step 02</div>
+				<h3>Open the App</h3>
+				<p>Rooms auto-discover. Name them. The app runs entirely on your local network — offline capable from day one.</p>
+			</div>
+			<div class="timeline-step reveal" style="transition-delay:.2s">
+				<div class="step-line"></div>
+				<div class="step-num">Step 03</div>
+				<h3>Pick a Scene</h3>
+				<p>Choose from curated presets or build your own. Set schedules, moods, and wake-up routines in seconds.</p>
+			</div>
+			<div class="timeline-step reveal" style="transition-delay:.3s">
+				<div class="step-line"></div>
+				<div class="step-num">Step 04</div>
+				<h3>Frontend Ace Learns</h3>
+				<p>After one week of observation, the AI adapts your lights automatically. You just live. It handles the rest.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ─── SPECS ─── -->
+<section class="specs-section" id="specs">
+	<div class="container">
+		<div class="section-label reveal">04 — Technical</div>
+		<h2 class="section-title reveal">Built for<br><em>performance.</em></h2>
+
+		<div class="specs-layout">
+			<div class="specs-text reveal-left">
+				<p>Every Frontend Ace bulb contains a custom ARM Cortex-M33 processor running our on-device inference engine. No cloud call, no latency. Your lights respond in under 80 milliseconds.</p>
+				<p>The app is built in SwiftUI and Jetpack Compose — native on every platform. Local mesh networking means your lights work even when the internet is down.</p>
+				<!-- REPLACE: AI Image — Prompt #4 -->
+				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Product-Cutaway.png" alt="Product-Cutaway" style="width:100%;height:220px;object-fit:cover;object-position:center;display:block;border-radius:4px;margin:32px 0;">
+				<a href="#waitlist" class="specs-cta">Join the waitlist</a>
+			</div>
+			<div class="reveal" style="transition-delay:.2s">
+				<div class="specs-table">
+					<div class="spec-row"><span class="spec-key">Processor</span><span class="spec-val">ARM Cortex-M33 @ 120 MHz</span></div>
+					<div class="spec-row"><span class="spec-key">Color Range</span><span class="spec-val">2200 K – 6500 K + RGB</span></div>
+					<div class="spec-row"><span class="spec-key">Protocol</span><span class="spec-val"><span class="spec-badge">Matter</span> · Thread · Wi-Fi 6</span></div>
+					<div class="spec-row"><span class="spec-key">Response Time</span><span class="spec-val">&lt; 80 ms local</span></div>
+					<div class="spec-row"><span class="spec-key">Cloud Required</span><span class="spec-val">Never</span></div>
+					<div class="spec-row"><span class="spec-key">Lifespan</span><span class="spec-val">25,000 hrs</span></div>
+					<div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">7 W (equiv. 60 W)</span></div>
+					<div class="spec-row"><span class="spec-key">Fits</span><span class="spec-val">E27 · E14 · GU10</span></div>
+					<div class="spec-row"><span class="spec-key">App</span><span class="spec-val">iOS 16+ · Android 12+</span></div>
+					<div class="spec-row"><span class="spec-key">Ships</span><span class="spec-val"><span class="spec-badge">Summer 2026</span></span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ─── WAITLIST CTA ─── -->
+<section class="cta-section" id="waitlist">
+	<div class="cta-glow"></div>
+	<div class="container" style="position:relative;z-index:2;">
+		<div class="counter-badge reveal">
+			<span class="counter-dot"></span>
+			<strong id="counter">2,847</strong>
+			<span>people already on the waitlist</span>
+		</div>
+		<div class="section-label" style="justify-content:center;" class="reveal">05 — Early Access</div>
+		<h2 class="section-title reveal" style="margin-bottom:16px;">Be the first to<br>live in <em>the light.</em></h2>
+		<p class="reveal" style="transition-delay:.1s">Early supporters get founding member pricing — locked in for life. Plus, you'll help shape which features ship first.</p>
+
+		<form class="cta-form reveal" style="transition-delay:.2s" onsubmit="handleSubmit(event, this)">
+			<div class="signup-row">
+				<input type="email" placeholder="Enter your email address" required>
+				<button type="submit">Notify Me</button>
+			</div>
+			<p class="cta-note">Sign up to get notified when we launch. No spam, ever.</p>
+			<p class="success-msg" id="cta-success">You're on the list — we'll be in touch.</p>
+		</form>
+	</div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+	<div class="footer-logo">Frontend Ace<sup>®</sup></div>
+	<p>© 2026 Frontend Ace Technologies GmbH. All rights reserved.</p>
+	<ul class="footer-links">
+		<li><a href="#">Privacy</a></li>
+		<li><a href="#">Terms</a></li>
+		<li><a href="#">Contact</a></li>
+	</ul>
+</footer>
+</body>
+</html>
